@@ -44,6 +44,7 @@ export const providerNames = [
 	"lmstudio",
 	"gemini",
 	"openai-native",
+	"openai-responses",
 	"mistral",
 	"moonshot",
 	"deepseek",
@@ -242,6 +243,14 @@ const openAiNativeSchema = apiModelIdProviderModelSchema.extend({
 	openAiNativeBaseUrl: z.string().optional(),
 })
 
+const openAiResponsesSchema = baseProviderSettingsSchema.extend({
+	openAiBaseUrl: z.string().optional(),
+	openAiApiKey: z.string().optional(),
+	openAiModelId: z.string().optional(),
+	openAiCustomModelInfo: modelInfoSchema.nullish(),
+	openAiHeaders: z.record(z.string(), z.string()).optional(),
+})
+
 const mistralSchema = apiModelIdProviderModelSchema.extend({
 	mistralApiKey: z.string().optional(),
 	mistralCodestralUrl: z.string().optional(),
@@ -398,6 +407,7 @@ export const providerSettingsSchemaDiscriminated = z.discriminatedUnion("apiProv
 	lmStudioSchema.merge(z.object({ apiProvider: z.literal("lmstudio") })),
 	geminiSchema.merge(z.object({ apiProvider: z.literal("gemini") })),
 	openAiNativeSchema.merge(z.object({ apiProvider: z.literal("openai-native") })),
+	openAiResponsesSchema.merge(z.object({ apiProvider: z.literal("openai-responses") })),
 	mistralSchema.merge(z.object({ apiProvider: z.literal("mistral") })),
 	deepSeekSchema.merge(z.object({ apiProvider: z.literal("deepseek") })),
 	doubaoSchema.merge(z.object({ apiProvider: z.literal("doubao") })),
@@ -449,6 +459,7 @@ export const providerSettingsSchema = z.object({
 	...deepInfraSchema.shape,
 	// kilocode_change end
 	...openAiNativeSchema.shape,
+	...openAiResponsesSchema.shape,
 	...mistralSchema.shape,
 	...deepSeekSchema.shape,
 	...doubaoSchema.shape,
@@ -529,7 +540,10 @@ export const getApiProtocol = (provider: ProviderName | undefined, modelId?: str
 }
 
 export const MODELS_BY_PROVIDER: Record<
-	Exclude<ProviderName, "fake-ai" | "human-relay" | "gemini-cli" | "lmstudio" | "openai" | "ollama">,
+	Exclude<
+		ProviderName,
+		"fake-ai" | "human-relay" | "gemini-cli" | "lmstudio" | "openai" | "openai-responses" | "ollama"
+	>,
 	{ id: ProviderName; label: string; models: string[] }
 > = {
 	anthropic: {

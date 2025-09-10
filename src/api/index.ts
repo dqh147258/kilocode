@@ -16,6 +16,7 @@ import {
 	LmStudioHandler,
 	GeminiHandler,
 	OpenAiNativeHandler,
+	OpenAiResponsesHandler,
 	DeepSeekHandler,
 	MoonshotHandler,
 	MistralHandler,
@@ -132,6 +133,8 @@ export function buildApiHandler(configuration: ProviderSettings): ApiHandler {
 			return new GeminiHandler(options)
 		case "openai-native":
 			return new OpenAiNativeHandler(options)
+		case "openai-responses":
+			return new OpenAiResponsesHandler(options)
 		case "deepseek":
 			return new DeepSeekHandler(options)
 		case "doubao":

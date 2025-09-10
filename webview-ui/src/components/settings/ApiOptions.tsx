@@ -85,6 +85,7 @@ import {
 	Ollama,
 	OpenAI,
 	OpenAICompatible,
+	OpenAIResponses,
 	OpenRouter,
 	QwenCode,
 	Requesty,
@@ -350,6 +351,7 @@ const ApiOptions = ({
 				"claude-code": { field: "apiModelId", default: claudeCodeDefaultModelId },
 				"qwen-code": { field: "apiModelId", default: qwenCodeDefaultModelId },
 				"openai-native": { field: "apiModelId", default: openAiNativeDefaultModelId },
+				"openai-responses": { field: "openAiModelId", default: openAiNativeDefaultModelId },
 				gemini: { field: "apiModelId", default: geminiDefaultModelId },
 				deepseek: { field: "apiModelId", default: deepSeekDefaultModelId },
 				doubao: { field: "apiModelId", default: doubaoDefaultModelId },
@@ -421,6 +423,7 @@ const ApiOptions = ({
 		const slugs: Record<string, string> = {
 			"openai-native": "openai",
 			openai: "openai-compatible",
+			"openai-responses": "openai-responses",
 		}
 
 		const slug = slugs[selectedProvider] || selectedProvider
@@ -549,6 +552,13 @@ const ApiOptions = ({
 
 			{selectedProvider === "openai-native" && (
 				<OpenAI apiConfiguration={apiConfiguration} setApiConfigurationField={setApiConfigurationField} />
+			)}
+
+			{selectedProvider === "openai-responses" && (
+				<OpenAIResponses
+					apiConfiguration={apiConfiguration}
+					setApiConfigurationField={setApiConfigurationField}
+				/>
 			)}
 
 			{selectedProvider === "mistral" && (
@@ -754,7 +764,7 @@ const ApiOptions = ({
 
 								// Clear reasoning effort when switching models to allow the new model's default to take effect
 								// This is especially important for GPT-5 models which default to "medium"
-								if (selectedProvider === "openai-native") {
+								if (selectedProvider === "openai-native" || selectedProvider === "openai-responses") {
 									setApiConfigurationField("reasoningEffort", undefined)
 								}
 							}}>

@@ -34,7 +34,8 @@ const shouldShowMinimalOption = (
 	modelId: string | undefined,
 	supportsEffort: boolean | undefined,
 ): boolean => {
-	const isGpt5Model = provider === "openai-native" && modelId?.startsWith("gpt-5")
+	const isGpt5Model =
+		(provider === "openai-native" || provider === "openai-responses") && modelId?.startsWith("gpt-5")
 	const isOpenRouterWithEffort = provider === "openrouter" && supportsEffort === true
 	return !!(isGpt5Model || isOpenRouterWithEffort)
 }
